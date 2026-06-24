@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register – FindMyStuff</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style5.css') }}">
+    <style>
+    </style>
+</head>
+<body>
+
+<div class="register-card">
+
+    <div class="card-logo">FindMyStuff</div>
+
+    <div class="card-heading">
+        <h1>Create an <span>account.</span></h1>
+        <p>Join FindMyStuff and help reunite lost items with their owners.</p>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="flash">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        <div class="fields">
+
+            <div class="field">
+                <label for="username">Username</label>
+                <div class="input-wrap">
+                    <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    <input type="text" id="username" name="username"
+                           placeholder="Choose a username" required autocomplete="username">
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="password">Password</label>
+                <div class="input-wrap">
+                    <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                    </svg>
+                    <input type="password" id="password" name="password"
+                           placeholder="Create a password" required autocomplete="new-password"
+                           oninput="checkStrength(this.value)">
+                </div>
+                <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+                <div class="strength-label" id="strengthLabel"></div>
+            </div>
+
+            <button type="submit" class="submit-btn">Create Account</button>
+
+        </div>
+    </form>
+
+    <div class="divider">or</div>
+
+    <div class="login-row">
+        Already have an account? <a href="/login">Sign in</a>
+    </div>
+
+</div>
+
+<script>
+function checkStrength(val) {
+    const fill  = document.getElementById('strengthFill');
+    const label = document.getElementById('strengthLabel');
+    let score = 0;
+    if (val.length >= 8)              score++;
+    if (/[A-Z]/.test(val))            score++;
+    if (/[0-9]/.test(val))            score++;
+    if (/[^A-Za-z0-9]/.test(val))     score++;
+
+    const levels = [
+        { w: '0%',   color: 'transparent', text: '' },
+        { w: '30%',  color: '#ef4444',     text: 'Weak' },
+        { w: '55%',  color: '#f97316',     text: 'Fair' },
+        { w: '80%',  color: '#facc15',     text: 'Good' },
+        { w: '100%', color: '#4ade80',     text: 'Strong' },
+    ];
+    const lvl = val.length === 0 ? levels[0] : levels[score] || levels[1];
+    fill.style.width      = lvl.w;
+    fill.style.background = lvl.color;
+    label.textContent     = lvl.text;
+    label.style.color     = lvl.color;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reported Items – FindMyStuff</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style6.css') }}">
+    <style>
+    </style>
+</head>
+<body>
+
+<!-- ── Nav ── -->
+<nav class="top-nav">
+    <div class="nav-logo">FindMyStuff</div>
+    <a href="/" class="back-link">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        Back to Home
+    </a>
+</nav>
+
+<!-- ── Page ── -->
+<div class="page-wrap">
+
+    <div class="page-heading">
+        <div class="eyebrow">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            Browse Reports
+        </div>
+        <h1>Reported <span>Items</span></h1>
+        <p>Browse all lost and found reports submitted by the community.</p>
+    </div>
+
+    <div class="items-grid">
+
+        {% if items %}
+            {% for item in items %}
+            <div class="item-card" style="animation-delay: {{ loop.index0 * 0.07 }}s">
+
+                <div class="item-img-wrap">
+                    <img src="{{ url_for('static', filename='uploads/' + item[4]) }}"
+                         alt="{{ item[0] }}" loading="lazy">
+                    <div class="category-badge">{{ item[2] }}</div>
+                </div>
+
+                <div class="item-body">
+
+                    <div class="item-name">{{ item[0] }}</div>
+                    <div class="item-desc">{{ item[1] }}</div>
+
+                    <div class="item-meta">
+                        <div class="meta-row">
+                            <svg class="meta-icon" width="13" height="13" viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            <span class="meta-label">Location</span>
+                            <span class="meta-val">{{ item[3] }}</span>
+                        </div>
+
+                        <div class="meta-row">
+                            <div class="coord-pill">
+                                <span>Lat</span> {{ item[7] }}
+                                &nbsp;·&nbsp;
+                                <span>Lng</span> {{ item[8] }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="item-footer">
+                        <div class="posted-by">
+                            <div class="mini-avatar">{{ item[5][0] | upper }}</div>
+                            <span class="poster-name">{{ item[5] }}</span>
+                        </div>
+                        <span class="post-time">{{ item[6] }}</span>
+                    </div>
+
+                </div>
+            </div>
+            {% endfor %}
+
+        {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">📭</div>
+                <p>No items have been reported yet.</p>
+            </div>
+        {% endif %}
+
+    </div>
+</div>
+
+</body>
+</html>

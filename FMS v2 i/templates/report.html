@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report Item – FindMyStuff</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='style3.css') }}">
+
+<style>
+
+</style>
+</head>
+<body>
+
+<!-- ── Nav ── -->
+<nav class="top-nav">
+    <div class="nav-logo">FindMyStuff</div>
+    <a href="/" class="back-link">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        Back to Home
+    </a>
+</nav>
+
+<!-- ── Page ── -->
+<div class="page-wrap">
+
+    <div class="page-heading">
+        <div class="eyebrow">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Item Report
+        </div>
+        <h1>Lost something? <span>Tell us.</span></h1>
+        <p>Fill in the details below and pin the location on the map — we'll help connect it with its owner.</p>
+    </div>
+
+    <div class="form-card">
+        <form method="POST" enctype="multipart/form-data">
+
+            <!-- Item details -->
+            <div class="form-section-label">Item Details</div>
+            <div class="field-group">
+                <div class="field-row">
+                    <div class="field">
+                        <label>Item Name <span class="required">*</span></label>
+                        <input type="text" name="item_name" placeholder="e.g. Black backpack" required>
+                    </div>
+                    <div class="field">
+                        <label>Category <span class="required">*</span></label>
+                        <input type="text" name="category" placeholder="e.g. Bag, Electronics…" required>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Description <span class="required">*</span></label>
+                    <textarea name="description" placeholder="Describe the item — colour, brand, distinguishing features…" required></textarea>
+                </div>
+                <div class="field-row">
+                    <div class="field">
+                        <label>Location Name <span class="required">*</span></label>
+                        <input type="text" name="location" placeholder="e.g. Lahore Airport" required>
+                    </div>
+                    <div class="field">
+                        <label>Photo <span class="required">*</span></label>
+                        <input type="file" name="image" accept="image/*" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hidden coords -->
+            <input type="hidden" id="latitude"  name="latitude">
+            <input type="hidden" id="longitude" name="longitude">
+
+            <!-- Map -->
+            <div class="form-section-label">Pin Location</div>
+
+            <div class="map-label">
+                <span>Click or drag the marker to set location</span>
+                <span class="map-hint">Drag / Click</span>
+            </div>
+
+            <div id="map"></div>
+
+            <div class="coord-pill">
+                <div class="coord-item">
+                    <span class="coord-key">Lat</span>
+                    <span class="coord-val" id="latText">31.5204</span>
+                </div>
+                <div class="coord-item">
+                    <span class="coord-key">Lng</span>
+                    <span class="coord-val" id="lngText">74.3587</span>
+                </div>
+            </div>
+
+            <!-- Submit -->
+            <div class="submit-wrap">
+                <button type="submit" class="submit-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                    </svg>
+                    Submit Report
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script>
+var map = L.map('map').setView([31.5204, 74.3587], 13);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+}).addTo(map);
+
+var marker = L.marker([31.5204, 74.3587], { draggable: true }).addTo(map);
+
+function updateCoordinates(lat, lng) {
+    document.getElementById("latText").textContent  = lat.toFixed(6);
+    document.getElementById("lngText").textContent  = lng.toFixed(6);
+    document.getElementById("latitude").value  = lat;
+    document.getElementById("longitude").value = lng;
+}
+
+updateCoordinates(31.5204, 74.3587);
+
+map.on('click', function(e) {
+    marker.setLatLng([e.latlng.lat, e.latlng.lng]);
+    updateCoordinates(e.latlng.lat, e.latlng.lng);
+});
+
+marker.on('dragend', function() {
+    var pos = marker.getLatLng();
+    updateCoordinates(pos.lat, pos.lng);
+});
+</script>
+
+</body>
+</html>
